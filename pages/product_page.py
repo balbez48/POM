@@ -30,3 +30,7 @@ class ProductPage(BasePage):
         basket_total = self.browser.find_element(*ProductPageLocators.MESSAGE_BASKET_TOTAL).text
         assert product_price == basket_total, \
             f"Product price '{product_price}' does not match basket total '{basket_total}'"
+
+    def should_not_be_success_message(self):
+        assert self.is_not_element_present(*ProductPageLocators.MESSAGE_PRODUCT_NAME), \
+            "Success message is presented, but should not be"
